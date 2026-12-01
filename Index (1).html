@@ -1,0 +1,826 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pawfect Care | Pet Care Center</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #fffaf5;
+  color: #49382f;
+}
+
+/* HEADER AND LOGO */
+header {
+  background: white;
+  padding: 14px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  box-shadow: 0 3px 18px #00000010;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #9b6044;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.logo-icon {
+  width: 49px;
+  height: 49px;
+  background: #f9dfcb;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+}
+
+.logo-icon svg {
+  width: 34px;
+  height: 34px;
+  fill: #9b6044;
+}
+
+.logo small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #b58c75;
+  font-weight: 600;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #604b3e;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px;
+}
+
+nav a:hover {
+  color: #d98d63;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: .25s;
+}
+
+.nav-button {
+  background: #9b6044;
+  color: white;
+  padding: 11px 20px;
+  border-radius: 25px;
+}
+
+.nav-button:hover {
+  background: #75452f;
+  transform: translateY(-2px);
+}
+
+.signup-button {
+  background: #f4d0b5;
+  color: #75452f;
+}
+
+/* HERO SECTION */
+.hero {
+  min-height: 590px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  padding: 65px 8%;
+  background: #fff0e3;
+}
+
+.hero-text .tag {
+  display: inline-block;
+  background: white;
+  color: #b87551;
+  padding: 9px 17px;
+  border-radius: 25px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  color: #75452f;
+  line-height: 1.18;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #d88b60;
+}
+
+.hero p {
+  color: #816d60;
+  line-height: 1.9;
+  font-size: 15px;
+  max-width: 470px;
+  margin-bottom: 28px;
+}
+
+.primary-button {
+  background: #9b6044;
+  color: white;
+  padding: 14px 26px;
+  border-radius: 30px;
+  box-shadow: 0 6px 16px #9b604433;
+}
+
+.primary-button:hover {
+  background: #75452f;
+  transform: translateY(-3px);
+}
+
+.hero-photo {
+  position: relative;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 45% 45% 20px 20px;
+  box-shadow: 0 15px 35px #75513b25;
+}
+
+.photo-label {
+  position: absolute;
+  bottom: 20px;
+  left: -20px;
+  background: white;
+  padding: 17px 22px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px #00000015;
+  font-size: 13px;
+  font-weight: 700;
+  color: #84543c;
+}
+
+/* ABOUT */
+section {
+  padding: 75px 8%;
+  text-align: center;
+}
+
+.section-label {
+  color: #d58c63;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+section h2 {
+  color: #75452f;
+  font-size: 34px;
+  margin: 10px 0;
+}
+
+.section-description {
+  color: #8b786c;
+  max-width: 620px;
+  margin: 0 auto 35px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.about {
+  background: white;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+  text-align: left;
+  margin-top: 35px;
+}
+
+.about-layout img {
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  border-radius: 22px;
+}
+
+.about-copy {
+  line-height: 1.9;
+  color: #806e62;
+  font-size: 14px;
+}
+
+.about-copy h3 {
+  color: #80513b;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+/* SERVICES */
+.services {
+  background: #fffaf5;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 24px;
+  margin-top: 35px;
+}
+
+.service-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  text-align: left;
+  box-shadow: 0 5px 22px #75513b12;
+  transition: .3s;
+  border: 1px solid #f4e8de;
+}
+
+.service-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 25px #75513b20;
+}
+
+.service-card img {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+}
+
+.service-info {
+  padding: 20px;
+}
+
+.service-info h3 {
+  color: #80513b;
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.service-info p {
+  font-size: 12px;
+  color: #8b7b70;
+  line-height: 1.8;
+  min-height: 65px;
+}
+
+.service-info button {
+  margin-top: 12px;
+  background: #f5d6bf;
+  color: #75452f;
+  padding: 10px 20px;
+  border-radius: 22px;
+}
+
+.service-info button:hover {
+  background: #e8b38f;
+}
+
+/* BOOKING */
+.booking {
+  background: #fff0e3;
+}
+
+.booking-box {
+  max-width: 540px;
+  margin: 30px auto 0;
+  padding: 30px;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 7px 25px #75513b12;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ead8ca;
+  border-radius: 10px;
+  margin: 8px 0;
+  font-family: inherit;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #b87551;
+}
+
+.booking-box button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* GALLERY */
+.gallery {
+  background: white;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 18px;
+  transition: .3s;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.03);
+}
+
+/* FOOTER */
+footer {
+  background: #75452f;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+  line-height: 2;
+}
+
+.footer-logo {
+  font-size: 25px;
+  font-weight: 800;
+}
+
+/* LOGIN AND SIGNUP */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #302018bb;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  z-index: 30;
+}
+
+.modal-box {
+  background: #fffaf5;
+  padding: 32px;
+  width: 100%;
+  max-width: 390px;
+  border-radius: 23px;
+  position: relative;
+  box-shadow: 0 15px 45px #0003;
+  animation: appear .3s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-logo {
+  text-align: center;
+  font-size: 43px;
+  margin-bottom: 5px;
+}
+
+.modal-box h2 {
+  text-align: center;
+  color: #75452f;
+  font-size: 25px;
+}
+
+.modal-subtitle {
+  text-align: center;
+  color: #9b8577;
+  font-size: 12px;
+  margin: 8px 0 18px;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 13px;
+  background: #f3e2d5;
+  color: #75452f;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+}
+
+.password-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #806b5e;
+  margin: 8px 0 15px;
+}
+
+.password-row input {
+  width: auto;
+  margin: 0;
+  accent-color: #9b6044;
+}
+
+.modal-submit {
+  width: 100%;
+  background: #9b6044;
+  color: white;
+  padding: 13px;
+  border-radius: 25px;
+}
+
+.modal-submit:hover {
+  background: #75452f;
+}
+
+.message {
+  text-align: center;
+  color: #9b6044;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+@media(max-width: 750px) {
+  header {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-photo img {
+    height: 300px;
+  }
+
+  .photo-label {
+    left: 5px;
+  }
+
+  .about-layout {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">
+      <!-- Paw print logo -->
+      <svg viewBox="0 0 100 100" aria-label="Paw print logo">
+        <ellipse cx="50" cy="64" rx="25" ry="21"/>
+        <ellipse cx="22" cy="39" rx="10" ry="14" transform="rotate(-25 22 39)"/>
+        <ellipse cx="42" cy="23" rx="10" ry="14" transform="rotate(-10 42 23)"/>
+        <ellipse cx="65" cy="23" rx="10" ry="14" transform="rotate(10 65 23)"/>
+        <ellipse cx="82" cy="41" rx="10" ry="14" transform="rotate(25 82 41)"/>
+      </svg>
+    </div>
+    <div>
+      Pawfect Care
+      <small>LOVE EVERY PAW</small>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <button class="nav-button" onclick="openLogin()">Login</button>
+    <button class="nav-button signup-button" onclick="openSignup()">Sign Up</button>
+    <button class="nav-button" id="logoutButton" onclick="logout()" style="display:none">Logout</button>
+  </nav>
+</header>
+
+<!-- HOME PAGE -->
+<div class="hero" id="home">
+  <div class="hero-text">
+    <div class="tag">🐾 YOUR PET'S HAPPY PLACE</div>
+    <h1>Care, Comfort & <span>Love</span> for Every Pet.</h1>
+    <p>
+      Welcome to Pawfect Care! We make caring for your furry
+      family members easier with friendly pet services and
+      lots of love.
+    </p>
+    <button class="primary-button"
+      onclick="document.getElementById('services').scrollIntoView()">
+      Discover Our Services →
+    </button>
+  </div>
+
+  <div class="hero-photo">
+    <img
+      src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1000&q=85"
+      alt="Beautiful golden retriever dog">
+    <div class="photo-label">♡ Happy pets, happy hearts!</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">GET TO KNOW US</div>
+  <h2>Welcome to Our Pet Family</h2>
+  <p class="section-description">
+    Because your pets deserve the same love and care you give them.
+  </p>
+
+  <div class="about-layout">
+    <img
+      src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=900&q=85"
+      alt="Happy dog outdoors">
+
+    <div class="about-copy">
+      <h3>We Treat Pets Like Family.</h3>
+      <p>
+        Pawfect Care is a pet care service website created for
+        pet owners who want convenient and caring services
+        for their beloved companions.
+      </p>
+      <br>
+      <p>
+        Our goal is to make every pet feel safe, comfortable,
+        and loved. Every paw matters to us!
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">OUR SERVICES</div>
+  <h2>What We Can Do for Your Pet</h2>
+  <p class="section-description">
+    Choose the care your furry friend needs.
+  </p>
+
+  <div class="service-grid">
+
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=85" alt="Dog grooming">
+      <div class="service-info">
+        <h3>Pet Grooming</h3>
+        <p>Bathing and grooming to keep your pet clean, fresh, and comfortable.</p>
+        <button onclick="chooseService('Pet Grooming')">Book Service</button>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=85" alt="Dog walking">
+      <div class="service-info">
+        <h3>Pet Walking</h3>
+        <p>Fun outdoor walks and activities for your energetic companions.</p>
+        <button onclick="chooseService('Pet Walking')">Book Service</button>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=85" alt="Cute cat">
+      <div class="service-info">
+        <h3>Pet Sitting</h3>
+        <p>Friendly care and company for your pets while you are away.</p>
+        <button onclick="chooseService('Pet Sitting')">Book Service</button>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=800&q=85" alt="Happy pet dog">
+      <div class="service-info">
+        <h3>Pet Care</h3>
+        <p>Extra attention and everyday care for your lovely pets.</p>
+        <button onclick="chooseService('Pet Care')">Book Service</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="section-label">MAKE AN APPOINTMENT</div>
+  <h2>Book a Pet Service 🐾</h2>
+  <p class="section-description">
+    Fill in the details to make a demo booking.
+  </p>
+
+  <div class="booking-box">
+    <form onsubmit="bookService(event)">
+      <input id="ownerName" type="text" placeholder="Your full name" required>
+      <input id="petName" type="text" placeholder="Your pet's name" required>
+
+      <select id="serviceSelect" required>
+        <option value="">Choose a service</option>
+        <option>Pet Grooming</option>
+        <option>Pet Walking</option>
+        <option>Pet Sitting</option>
+        <option>Pet Care</option>
+      </select>
+
+      <input id="bookingDate" type="date" required>
+      <textarea id="notes" rows="3" placeholder="Additional notes (optional)"></textarea>
+
+      <button class="primary-button" type="submit">Submit Booking ♡</button>
+    </form>
+    <p class="message" id="bookingMessage"></p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-label">PET GALLERY</div>
+  <h2>Our Adorable Friends</h2>
+  <p class="section-description">
+    A little collection of our favorite furry faces.
+  </p>
+
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=600&q=85" alt="Cute dog">
+    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=85" alt="Cute cat">
+    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=85" alt="Two happy dogs">
+    <img src="https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?auto=format&fit=crop&w=600&q=85" alt="Pet portrait">
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">🐾 Pawfect Care</div>
+  <p>Where every paw is treated with love.</p>
+  <p>© 2026 Pawfect Care. All rights reserved.</p>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModals()">×</button>
+    <div class="modal-logo">🐾</div>
+    <h2>Welcome Back!</h2>
+    <p class="modal-subtitle">Log in to your Pawfect Care account.</p>
+
+    <form onsubmit="login(event)">
+      <input id="loginEmail" type="email" placeholder="Email address" required>
+      <input id="loginPassword" type="password" placeholder="Password" required>
+
+      <label class="password-row">
+        <input type="checkbox" onchange="togglePassword('loginPassword', this)">
+        Show Password
+      </label>
+
+      <button class="modal-submit" type="submit">Login</button>
+    </form>
+    <p class="message" id="loginMessage"></p>
+  </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div class="modal" id="signupModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModals()">×</button>
+    <div class="modal-logo">🐶</div>
+    <h2>Create Account</h2>
+    <p class="modal-subtitle">Become part of our pet-loving family!</p>
+
+    <form onsubmit="signup(event)">
+      <input id="signupName" type="text" placeholder="Full name" required>
+      <input id="signupEmail" type="email" placeholder="Email address" required>
+      <input id="signupPassword" type="password" placeholder="Create password" required>
+
+      <label class="password-row">
+        <input type="checkbox" onchange="togglePassword('signupPassword', this)">
+        Show Password
+      </label>
+
+      <button class="modal-submit" type="submit">Sign Up</button>
+    </form>
+    <p class="message" id="signupMessage"></p>
+  </div>
+</div>
+
+<script>
+let registeredEmail = "";
+let registeredPassword = "";
+
+function openLogin() {
+  closeModals();
+  document.getElementById("loginModal").style.display = "flex";
+}
+
+function openSignup() {
+  closeModals();
+  document.getElementById("signupModal").style.display = "flex";
+}
+
+function closeModals() {
+  document.getElementById("loginModal").style.display = "none";
+  document.getElementById("signupModal").style.display = "none";
+}
+
+function togglePassword(id, checkbox) {
+  document.getElementById(id).type =
+    checkbox.checked ? "text" : "password";
+}
+
+function signup(event) {
+  event.preventDefault();
+
+  registeredEmail = document.getElementById("signupEmail").value;
+  registeredPassword = document.getElementById("signupPassword").value;
+
+  document.getElementById("signupMessage").textContent =
+    "Demo account created! You can now log in.";
+}
+
+function login(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+
+  if (email === registeredEmail &&
+      password === registeredPassword &&
+      registeredEmail !== "") {
+
+    document.getElementById("loginMessage").textContent =
+      "Login successful! Welcome to Pawfect Care.";
+
+    document.getElementById("logoutButton").style.display = "inline-block";
+
+    setTimeout(closeModals, 900);
+  } else {
+    document.getElementById("loginMessage").textContent =
+      "Account not found. Please sign up first.";
+  }
+}
+
+function logout() {
+  document.getElementById("logoutButton").style.display = "none";
+  alert("You have logged out!");
+}
+
+function chooseService(service) {
+  document.getElementById("serviceSelect").value = service;
+  document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+}
+
+function bookService(event) {
+  event.preventDefault();
+
+  const owner = document.getElementById("ownerName").value;
+  const pet = document.getElementById("petName").value;
+  const service = document.getElementById("serviceSelect").value;
+
+  document.getElementById("bookingMessage").textContent =
+    "Thank you, " + owner + "! Your demo booking for " +
+    pet + " (" + service + ") has been submitted.";
+}
+</script>
+
+</body>
+</html>
